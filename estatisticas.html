@@ -7,81 +7,141 @@
 <title>Viver Bem Sempre — Estatísticas</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--green:#1e7a4c;--dark:#123c27;--deep:#0c2b1c;--light:#eaf6ee;--cream:#fff8ec;--orange:#f59e0b;--ink:#22312a;--muted:#5a6b60;--line:#dfe9e1}
+:root{--green:#1e7a4c;--dark:#123c27;--deep:#0c2b1c;--light:#eaf6ee;--cream:#fff8ec;--orange:#e8890c;--ink:#22312a;--muted:#5a6b60;--line:#dfe9e1}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
-header{background:radial-gradient(800px 400px at 50% -10%,#2f9e63 0%,var(--dark) 60%,var(--deep) 100%);color:#fff;text-align:center;padding:30px 18px 24px}
+header{background:radial-gradient(800px 400px at 50% -10%,#2f9e63 0%,var(--dark) 60%,var(--deep) 100%);color:#fff;text-align:center;padding:28px 18px 22px}
 header h1{font-size:clamp(1.5rem,5vw,2.2rem)}
 header p{opacity:.92;font-size:.95rem;margin-top:4px}
-.wrap{max-width:960px;margin:0 auto;padding:18px 16px 40px}
-#status{text-align:center;color:var(--muted);font-size:.92rem;margin:6px 0 16px;min-height:1.4em}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;box-shadow:0 4px 14px rgba(18,60,39,.06)}
-.card h2{font-size:.9rem;color:var(--green);text-transform:uppercase;letter-spacing:.04em}
-.card .num{font-size:2.1rem;font-weight:900;color:var(--dark);line-height:1.15}
-.card .sub{font-size:.88rem;color:var(--muted)}
-.card .sub b{color:var(--orange);font-size:1rem}
-section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px;box-shadow:0 4px 14px rgba(18,60,39,.06)}
-section h2{font-size:1.1rem;color:var(--dark);margin-bottom:12px}
-.chart{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:2px solid var(--line);padding-top:8px}
-.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;min-width:0}
-.bar i{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,#2f9e63,var(--green));border-radius:6px 6px 0 0;min-height:2px}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 42px}
+.filtros{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 4px 14px rgba(18,60,39,.06)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.presets button{background:var(--light);color:var(--dark);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:.95rem}
+.presets button.ativo{background:var(--green);color:#fff;border-color:var(--green)}
+.datas{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.datas label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.datas input[type=date]{padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:1rem;color:var(--ink);background:#fff}
+.btn{background:var(--green);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:800;font-size:.98rem;cursor:pointer}
+.btn.sec{background:#fff;color:var(--green);border:2px solid var(--green);padding:8px 18px}
+#status{text-align:center;color:var(--muted);font-size:.92rem;margin:4px 0 14px;min-height:1.4em}
+#periodo{text-align:center;font-weight:800;color:var(--dark);margin-bottom:12px;font-size:1.05rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-bottom:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 12px;text-align:center;box-shadow:0 4px 14px rgba(18,60,39,.06)}
+.card h2{font-size:.82rem;color:var(--green);text-transform:uppercase;letter-spacing:.04em}
+.card .num{font-size:2.05rem;font-weight:900;color:var(--dark);line-height:1.15}
+.card .sub{font-size:.86rem;color:var(--muted)}
+.card .sub b{color:var(--orange)}
+section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 14px rgba(18,60,39,.06)}
+section h2{font-size:1.08rem;color:var(--dark);margin-bottom:12px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:160px;border-bottom:2px solid var(--line);padding-top:8px;overflow-x:auto}
+.bar{flex:1 0 22px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;min-width:22px}
+.bar .par{display:flex;align-items:flex-end;gap:2px;height:112px}
+.bar i{display:block;width:11px;background:linear-gradient(180deg,#2f9e63,var(--green));border-radius:5px 5px 0 0;min-height:2px}
+.bar i.ck{background:linear-gradient(180deg,#f5b04c,var(--orange))}
 .bar span{font-size:.62rem;color:var(--muted);white-space:nowrap;transform:rotate(-45deg);transform-origin:top left;height:26px}
-.bar b{font-size:.72rem;color:var(--dark)}
+.bar b{font-size:.7rem;color:var(--dark)}
+.legenda{font-size:.85rem;color:var(--muted);margin-top:8px}
+.legenda i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}
 table{width:100%;border-collapse:collapse;font-size:.93rem}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--green)}
-.rows div{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid var(--line)}
+.rolagem{overflow-x:auto}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
 .rows div:last-child{border-bottom:0}
-.rows b{color:var(--dark)}
-.note{font-size:.85rem;color:var(--muted);margin-top:10px}
-button{background:var(--green);color:#fff;border:0;border-radius:999px;padding:11px 24px;font-weight:800;font-size:1rem;cursor:pointer}
-.center{text-align:center;margin:8px 0 18px}
+.rows b{color:var(--dark);white-space:nowrap}
+.rows .pct{color:var(--muted);font-weight:400;font-size:.88rem}
+.funil div{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.funil div:last-child{border-bottom:0}
+.funil b{color:var(--dark)}
+.funil .pct{color:var(--orange);font-weight:800}
+.note{font-size:.86rem;color:var(--muted);margin-top:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2 section{margin-bottom:0}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
 </style>
 </head>
 <body>
 <header>
   <h1>🌱 Viver Bem Sempre</h1>
-  <p>Visitas no site e cliques no checkout — viverbemsempre.online</p>
+  <p>Visitas, origem e cliques no checkout — viverbemsempre.online</p>
 </header>
 <div class="wrap">
+
+  <div class="filtros">
+    <div class="presets" id="presets">
+      <button data-dias="1" class="ativo">Hoje</button>
+      <button data-dias="ontem">Ontem</button>
+      <button data-dias="7">7 dias</button>
+      <button data-dias="14">14 dias</button>
+      <button data-dias="30">30 dias</button>
+    </div>
+    <div class="datas">
+      <label>De <input type="date" id="de"></label>
+      <label>Até <input type="date" id="ate"></label>
+      <button class="btn" id="aplicar">Ver esse período</button>
+    </div>
+  </div>
+
+  <p id="periodo"></p>
   <p id="status">Carregando números…</p>
 
   <div class="cards">
-    <div class="card"><h2>Hoje</h2><div class="num" id="v-hoje">–</div><div class="sub">visitas<br><b id="c-hoje">–</b> cliques no checkout</div></div>
-    <div class="card"><h2>Ontem</h2><div class="num" id="v-ontem">–</div><div class="sub">visitas<br><b id="c-ontem">–</b> cliques no checkout</div></div>
-    <div class="card"><h2>Últimos 7 dias</h2><div class="num" id="v-7">–</div><div class="sub">visitas<br><b id="c-7">–</b> cliques no checkout</div></div>
-    <div class="card"><h2>Últimos 30 dias</h2><div class="num" id="v-30">–</div><div class="sub">visitas<br><b id="c-30">–</b> cliques no checkout</div></div>
-    <div class="card"><h2>Conversão 30 dias</h2><div class="num" id="conv">–</div><div class="sub">das visitas clicaram<br>para comprar</div></div>
+    <div class="card"><h2>Visitas</h2><div class="num" id="k-visitas">–</div><div class="sub">1 por sessão/dia</div></div>
+    <div class="card"><h2>Cliques no checkout</h2><div class="num" id="k-cliques">–</div><div class="sub">todos os botões Kiwify</div></div>
+    <div class="card"><h2>Pessoas no checkout</h2><div class="num" id="k-pessoas">–</div><div class="sub">únicas por sessão*</div></div>
+    <div class="card"><h2>Conversão</h2><div class="num" id="k-conv">–</div><div class="sub">das visitas clicaram<br>para comprar</div></div>
+    <div class="card"><h2>Veio de anúncio</h2><div class="num" id="k-anuncio">–</div><div class="sub">visitas pagas*</div></div>
   </div>
 
   <section>
-    <h2>Visitas por dia (últimos 14 dias)</h2>
+    <h2>Dia a dia do período</h2>
     <div class="chart" id="chart"></div>
+    <p class="legenda"><i style="background:#1e7a4c"></i>visitas <i style="background:#e8890c"></i>cliques no checkout</p>
+    <div class="rolagem" style="margin-top:14px">
+    <table><thead><tr><th>Dia</th><th>Visitas</th><th>Cliques checkout</th><th>Pessoas*</th><th>Conversão</th><th>Anúncio*</th></tr></thead>
+    <tbody id="tabela"></tbody></table>
+    </div>
   </section>
 
   <section>
-    <h2>Cliques nos botões de produto/kit</h2>
-    <table>
-      <thead><tr><th>Produto</th><th>Hoje</th><th>Ontem</th><th>7 dias</th><th>30 dias</th></tr></thead>
-      <tbody id="produtos"></tbody>
-    </table>
-    <p class="note">Cada clique num botão que leva ao checkout da Kiwify conta 1, no produto daquele botão.</p>
+    <h2>Qual produto chamou mais</h2>
+    <div class="rolagem">
+    <table><thead><tr><th>Produto</th><th>Cliques</th><th>% dos cliques</th><th>Pessoas*</th><th>Cliques / 100 visitas</th></tr></thead>
+    <tbody id="produtos"></tbody></table>
+    </div>
+    <p class="note">Clique no botão não é venda: é quem foi até o checkout da Kiwify. Venda confirmada é só na Kiwify/Meta.</p>
   </section>
 
-  <section>
-    <h2>De onde vieram as visitas (desde o início)</h2>
-    <div class="rows" id="origens"></div>
-    <p class="note">“Direto” inclui quem digitou o endereço ou veio de aplicativo que não informa a origem (parte do Instagram/Facebook cai aqui).</p>
-  </section>
+  <div class="grid2">
+    <section>
+      <h2>De onde vieram*</h2>
+      <div class="rows" id="canais"></div>
+      <p class="note">“Anúncio” = chegou com marca de campanha (fbclid/utm). “Direto” inclui aplicativo que não informa a origem — parte do Instagram/Facebook cai aqui.</p>
+    </section>
+    <section>
+      <h2>Funil da página*</h2>
+      <div class="funil" id="funil"></div>
+      <p class="note">Mostra onde a pessoa para: entrou → rolou → viu o Kit → foi ao checkout.</p>
+    </section>
+    <section>
+      <h2>Qual botão gerou o clique*</h2>
+      <div class="rows" id="posicoes"></div>
+    </section>
+    <section>
+      <h2>Quem entrou (sem identificar)*</h2>
+      <div class="rows" id="perfil"></div>
+      <p class="note">O contador não sabe nome de ninguém — mostra só aparelho, se já tinha vindo e o horário do clique no checkout.</p>
+    </section>
+  </div>
 
-  <section>
-    <h2>Dia a dia (30 dias)</h2>
-    <table><thead><tr><th>Dia</th><th>Visitas</th><th>Cliques checkout</th></tr></thead><tbody id="tabela"></tbody></table>
-    <p class="note">1 visita = 1 sessão por dia (recarregar não conta de novo). Contador gratuito Abacus, sem cookie. Números começam do dia em que o contador entrou no site — antes disso não há registro. Para seus testes não contarem, abra o site uma vez com <b>?naocontar=1</b> no final do endereço, em cada aparelho.</p>
-  </section>
+  <div class="acoes">
+    <button class="btn" id="atualizar">Atualizar números</button>
+    <button class="btn sec" id="csv">Baixar planilha do período (CSV)</button>
+  </div>
 
-  <div class="center"><button onclick="location.reload()">Atualizar números</button></div>
+  <p class="note" style="text-align:center">* Métricas novas do contador profissional: começam a contar no dia em que ele entrar no ar.
+  Visitas e cliques por produto mantêm o histórico desde 21/12. Horário de Fortaleza.
+  Para seus testes não contarem, abra o site uma vez com <b>?naocontar=1</b> em cada aparelho.</p>
 </div>
 
 <script>
@@ -89,156 +149,279 @@ button{background:var(--green);color:#fff;border:0;border-radius:999px;padding:1
 var NS = "viverbemsempre-132efe7758";
 var API = "https://abacus.jasoncameron.dev/get/" + NS + "/";
 
-function diaFortaleza(offset) {
-  var agora = new Date(Date.now() - offset * 86400000);
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Fortaleza", year: "numeric", month: "2-digit", day: "2-digit"
-  }).format(agora);
+/* ---------- datas (America/Fortaleza) ---------- */
+function hojeISO() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Fortaleza",
+    year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 }
-function rotulo(iso) {
+function somarDias(iso, n) {
+  var p = iso.split("-"), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n));
+  return d.toISOString().slice(0, 10);
+}
+function rotulo(iso) { var p = iso.split("-"); return p[2] + "/" + p[1]; }
+function rotuloLongo(iso) {
   var p = iso.split("-");
-  return p[2] + "/" + p[1];
+  var meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  return (+p[2]) + " de " + meses[+p[1] - 1] + " de " + p[0];
+}
+function listaDias(de, ate) {
+  var dias = [], d = de;
+  while (d <= ate && dias.length < 92) { dias.push(d); d = somarDias(d, 1); }
+  return dias;
 }
 
-// Dias passados não mudam: guarda no aparelho para abrir rápido depois.
+/* ---------- leitura com cache dos dias passados ---------- */
 var cache = {};
-try { cache = JSON.parse(localStorage.getItem("vbs-stats-cache") || "{}"); } catch (e) {}
+try { cache = JSON.parse(localStorage.getItem("vbs-stats-cache-v2") || "{}"); } catch (e) {}
 function salvarCache() {
-  try { localStorage.setItem("vbs-stats-cache", JSON.stringify(cache)); } catch (e) {}
+  try { localStorage.setItem("vbs-stats-cache-v2", JSON.stringify(cache)); } catch (e) {}
 }
-
-var dados = {}; // chave -> valor (null = ainda carregando)
-function buscar(chave, cacheavel) {
-  if (cacheavel && chave in cache) { dados[chave] = cache[chave]; return Promise.resolve(); }
+var dados = {};
+function buscar(chave) {
+  var ehHoje = chave.slice(-10) === hojeISO();
+  if (!ehHoje && chave in cache) { dados[chave] = cache[chave]; return Promise.resolve(); }
   return fetch(API + chave, { cache: "no-store" }).then(function (r) {
-    if (r.status === 404) return 0; // contador nunca usado = zero
+    if (r.status === 404) return 0;
     if (r.status === 429) return new Promise(function (res) {
-      setTimeout(function () { res(buscar(chave, cacheavel)); }, 4000);
+      setTimeout(function () { res(buscar(chave)); }, 5000);
     }).then(function () { return dados[chave]; });
     if (!r.ok) throw new Error(r.status);
     return r.json().then(function (j) { return j.value || 0; });
   }).then(function (v) {
     dados[chave] = v;
-    if (cacheavel) { cache[chave] = v; salvarCache(); }
-  }).catch(function () { dados[chave] = null; });
+    if (!ehHoje && v !== null && v !== undefined) { cache[chave] = v; salvarCache(); }
+  }).catch(function () { if (!(chave in dados)) dados[chave] = null; });
 }
-
-// Fila em lotes pequenos: o serviço grátis aceita 30 pedidos a cada 10s por aparelho.
-function rodarFila(itens, aoAvancar) {
+/* Lotes respeitando o limite do serviço grátis (~30 pedidos/10s). */
+function rodarFila(chaves, aoAvancar) {
   var i = 0;
   function lote() {
-    var parte = itens.slice(i, i + 8);
+    var parte = chaves.slice(i, i + 14);
     if (!parte.length) return Promise.resolve();
     i += parte.length;
-    return Promise.all(parte.map(function (it) { return buscar(it.chave, it.cacheavel); }))
-      .then(function () { aoAvancar(); })
-      .then(function () { return new Promise(function (r) { setTimeout(r, 3200); }); })
-      .then(lote);
+    return Promise.all(parte.map(buscar)).then(function () {
+      aoAvancar(Math.min(i, chaves.length), chaves.length);
+      if (i >= chaves.length) return;
+      return new Promise(function (r) { setTimeout(r, 4200); }).then(lote);
+    });
   }
   return lote();
 }
 
-var dias = [];
-for (var d = 0; d < 30; d++) dias.push(diaFortaleza(d)); // dias[0]=hoje
+/* ---------- métricas ---------- */
+var PRODUTOS = [["kit", "Kit completo — R$ 39,90"],
+  ["comer-bem", "Comer Bem com Pouco — R$ 19,90"],
+  ["disposicao", "Mais Disposição — R$ 19,90"],
+  ["vida-saudavel", "Vida Mais Saudável — R$ 19,90"]];
+var CANAIS = [["anuncio", "Anúncio (Meta)"], ["facebook", "Facebook (orgânico)"],
+  ["instagram", "Instagram"], ["direto", "Direto / aplicativo"], ["outro", "Outros sites"]];
+var POSICOES = [["topo", "Topo da página"], ["oferta-solo", "Oferta do Comer Bem"],
+  ["cards", "Cards dos 3 ebooks"], ["kit", "Seção do Kit"], ["barra-fixa", "Barra fixa (celular)"]];
+var PERFIL = [["dispositivo-celular", "Celular"], ["dispositivo-computador", "Computador"],
+  ["retorno-novo", "Primeira vez no site"], ["retorno-voltou", "Já tinha vindo antes"],
+  ["hora-checkout-manha", "Checkout de manhã (6h–12h)"], ["hora-checkout-tarde", "Checkout à tarde (12h–18h)"],
+  ["hora-checkout-noite", "Checkout à noite (18h–24h)"], ["hora-checkout-madrugada", "Checkout de madrugada (0h–6h)"]];
 
-function soma(prefixo, n) {
-  var total = 0, completo = true;
-  for (var i = 0; i < n; i++) {
-    var v = dados[prefixo + dias[i]];
-    if (v === undefined || v === null) completo = false; else total += v;
-  }
-  return completo ? total : (total || null);
-}
-function por(prefixo, i) {
-  var v = dados[prefixo + dias[i]];
-  return (v === undefined || v === null) ? "–" : v;
-}
-
-var PRODUTOS = [["checkout-kit-", "Kit completo — R$ 39,90"],
-  ["checkout-comer-bem-", "Comer Bem com Pouco — R$ 19,90"],
-  ["checkout-disposicao-", "Mais Disposição — R$ 19,90"],
-  ["checkout-vida-saudavel-", "Vida Mais Saudável — R$ 19,90"]];
-var ORIGENS = [["origem-facebook-total", "Facebook"], ["origem-instagram-total", "Instagram"],
-  ["origem-direto-total", "Direto / aplicativo"], ["origem-outro-total", "Outros sites"]];
-
-function linhas(id, lista) {
-  document.getElementById(id).innerHTML = lista.map(function (p) {
-    var v = dados[p[0]];
-    return "<div><span>" + p[1] + "</span><b>" + (v === undefined || v === null ? "–" : v) + "</b></div>";
-  }).join("");
-}
-// Cliques de checkout de um dia = soma dos 4 produtos naquele dia.
-function checkoutDia(i) {
-  var total = 0, algum = false;
+function chavesDoDia(dia) {
+  var ks = ["visitas-" + dia, "checkout-unico-" + dia,
+    "funil-rolou-metade-" + dia, "funil-viu-kit-" + dia];
   PRODUTOS.forEach(function (p) {
-    var v = dados[p[0] + dias[i]];
-    if (v !== undefined && v !== null) { total += v; algum = true; }
+    ks.push("checkout-" + p[0] + "-" + dia, "checkout-unico-" + p[0] + "-" + dia);
   });
-  return algum ? total : "–";
+  CANAIS.forEach(function (c) { ks.push("canal-" + c[0] + "-" + dia); });
+  POSICOES.forEach(function (p) { ks.push("posicao-" + p[0] + "-" + dia); });
+  PERFIL.forEach(function (p) { ks.push(p[0] + "-" + dia); });
+  return ks;
 }
-function checkoutSoma(n) {
+function valor(chave) {
+  var v = dados[chave];
+  return (v === undefined || v === null) ? null : v;
+}
+function somaDias(prefixo, dias) {
   var total = 0, algum = false;
-  PRODUTOS.forEach(function (p) {
-    var s = soma(p[0], n);
-    if (s !== null) { total += s; algum = true; }
+  dias.forEach(function (dia) {
+    var v = valor(prefixo + dia);
+    if (v !== null) { total += v; algum = true; }
   });
   return algum ? total : null;
 }
+function cliquesDia(dia) {
+  var total = 0, algum = false;
+  PRODUTOS.forEach(function (p) {
+    var v = valor("checkout-" + p[0] + "-" + dia);
+    if (v !== null) { total += v; algum = true; }
+  });
+  return algum ? total : null;
+}
+function fmt(v) { return v === null ? "–" : v.toLocaleString("pt-BR"); }
+function pct(parte, total) {
+  if (parte === null || !total) return "–";
+  return (Math.round(parte / total * 1000) / 10).toString().replace(".", ",") + "%";
+}
+
+/* ---------- estado e desenho ---------- */
+var periodo = { de: hojeISO(), ate: hojeISO() };
+var geracao = 0;
 
 function desenhar() {
-  document.getElementById("v-hoje").textContent = por("visitas-", 0);
-  document.getElementById("c-hoje").textContent = checkoutDia(0);
-  document.getElementById("v-ontem").textContent = por("visitas-", 1);
-  document.getElementById("c-ontem").textContent = checkoutDia(1);
-  var v7 = soma("visitas-", 7), c7 = checkoutSoma(7);
-  var v30 = soma("visitas-", 30), c30 = checkoutSoma(30);
-  document.getElementById("v-7").textContent = v7 === null ? "–" : v7;
-  document.getElementById("c-7").textContent = c7 === null ? "–" : c7;
-  document.getElementById("v-30").textContent = v30 === null ? "–" : v30;
-  document.getElementById("c-30").textContent = c30 === null ? "–" : c30;
-  document.getElementById("conv").textContent =
-    (v30 && c30 !== null) ? (Math.round(c30 / v30 * 1000) / 10).toString().replace(".", ",") + "%" : "–";
+  var dias = listaDias(periodo.de, periodo.ate);
+  var visitas = somaDias("visitas-", dias);
+  var cliques = 0, algumClique = false;
+  dias.forEach(function (dia) {
+    var c = cliquesDia(dia);
+    if (c !== null) { cliques += c; algumClique = true; }
+  });
+  if (!algumClique) cliques = null;
+  var pessoas = somaDias("checkout-unico-", dias);
+  var anuncio = somaDias("canal-anuncio-", dias);
 
-  var ult14 = dias.slice(0, 14).reverse();
+  document.getElementById("periodo").textContent =
+    periodo.de === periodo.ate ? rotuloLongo(periodo.de)
+      : rotuloLongo(periodo.de) + "  →  " + rotuloLongo(periodo.ate);
+  document.getElementById("k-visitas").textContent = fmt(visitas);
+  document.getElementById("k-cliques").textContent = fmt(cliques);
+  document.getElementById("k-pessoas").textContent = pessoas ? fmt(pessoas) : "–";
+  document.getElementById("k-conv").textContent = pct(cliques, visitas);
+  document.getElementById("k-anuncio").textContent = anuncio === null ? "–" : fmt(anuncio);
+
   var max = 1;
-  ult14.forEach(function (dia) { max = Math.max(max, dados["visitas-" + dia] || 0); });
-  document.getElementById("chart").innerHTML = ult14.map(function (dia) {
-    var v = dados["visitas-" + dia];
-    var h = v ? Math.max(4, Math.round(v / max * 105)) : 2;
-    return '<div class="bar"><b>' + (v === undefined || v === null ? "" : v) + '</b><i style="height:' + h + 'px"></i><span>' + rotulo(dia) + "</span></div>";
+  dias.forEach(function (dia) { max = Math.max(max, valor("visitas-" + dia) || 0); });
+  document.getElementById("chart").innerHTML = dias.map(function (dia) {
+    var v = valor("visitas-" + dia), c = cliquesDia(dia);
+    var hv = v ? Math.max(3, Math.round(v / max * 104)) : 2;
+    var hc = c ? Math.max(3, Math.round(c / max * 104)) : 2;
+    return '<div class="bar"><b>' + (v === null ? "" : v) + '</b><div class="par">' +
+      '<i style="height:' + hv + 'px"></i><i class="ck" style="height:' + hc + 'px"></i></div>' +
+      "<span>" + rotulo(dia) + "</span></div>";
   }).join("");
 
-  document.getElementById("tabela").innerHTML = dias.map(function (dia, i) {
-    return "<tr><td>" + rotulo(dia) + (i === 0 ? " (hoje)" : i === 1 ? " (ontem)" : "") +
-      "</td><td>" + por("visitas-", i) + "</td><td>" + checkoutDia(i) + "</td></tr>";
+  document.getElementById("tabela").innerHTML = dias.slice().reverse().map(function (dia) {
+    var v = valor("visitas-" + dia), c = cliquesDia(dia);
+    var p = valor("checkout-unico-" + dia), a = valor("canal-anuncio-" + dia);
+    var marca = dia === hojeISO() ? " (hoje)" : dia === somarDias(hojeISO(), -1) ? " (ontem)" : "";
+    return "<tr><td>" + rotulo(dia) + marca + "</td><td>" + fmt(v) + "</td><td>" + fmt(c) +
+      "</td><td>" + (p ? fmt(p) : "–") + "</td><td>" + pct(c, v) + "</td><td>" +
+      (a === null ? "–" : fmt(a)) + "</td></tr>";
   }).join("");
 
   document.getElementById("produtos").innerHTML = PRODUTOS.map(function (p) {
-    var s7 = soma(p[0], 7), s30 = soma(p[0], 30);
-    return "<tr><td>" + p[1] + "</td><td>" + por(p[0], 0) + "</td><td>" + por(p[0], 1) +
-      "</td><td>" + (s7 === null ? "–" : s7) + "</td><td>" + (s30 === null ? "–" : s30) + "</td></tr>";
+    var c = somaDias("checkout-" + p[0] + "-", dias);
+    var u = somaDias("checkout-unico-" + p[0] + "-", dias);
+    var por100 = (c !== null && visitas) ?
+      (Math.round(c / visitas * 1000) / 10).toString().replace(".", ",") : "–";
+    return "<tr><td>" + p[1] + "</td><td>" + fmt(c) + "</td><td>" + pct(c, cliques) +
+      "</td><td>" + (u ? fmt(u) : "–") + "</td><td>" + por100 + "</td></tr>";
   }).join("");
-  linhas("origens", ORIGENS);
+
+  function linhas(id, lista, prefixo, base) {
+    document.getElementById(id).innerHTML = lista.map(function (item) {
+      var v = somaDias(prefixo + item[0] + "-", dias);
+      return "<div><span>" + item[1] + '</span><b>' + fmt(v) +
+        (base ? ' <span class="pct">(' + pct(v, base) + ")</span>" : "") + "</b></div>";
+    }).join("");
+  }
+  linhas("canais", CANAIS, "canal-", visitas);
+  linhas("posicoes", POSICOES, "posicao-", cliques);
+  document.getElementById("perfil").innerHTML = PERFIL.map(function (item) {
+    var v = somaDias(item[0] + "-", dias);
+    return "<div><span>" + item[1] + "</span><b>" + fmt(v) + "</b></div>";
+  }).join("");
+
+  var rolou = somaDias("funil-rolou-metade-", dias);
+  var viuKit = somaDias("funil-viu-kit-", dias);
+  function etapa(nome, v, base) {
+    return "<div><span>" + nome + '</span><b>' + fmt(v) +
+      ' <span class="pct">' + pct(v, base) + "</span></b></div>";
+  }
+  document.getElementById("funil").innerHTML =
+    etapa("Entraram na página", visitas, visitas) +
+    etapa("Rolaram até a metade", rolou, visitas) +
+    etapa("Viram a oferta do Kit", viuKit, visitas) +
+    etapa("Foram ao checkout (pessoas)", pessoas, visitas);
 }
 
-// Ordem: hoje/ontem primeiro, depois até 7 dias, depois até 30, por fim origens.
-// Dias passados ficam guardados no aparelho, então só a primeira abertura demora.
-var fila = [];
-function enfileirarDia(i) {
-  fila.push({ chave: "visitas-" + dias[i], cacheavel: i > 0 });
-  PRODUTOS.forEach(function (p) { fila.push({ chave: p[0] + dias[i], cacheavel: i > 0 }); });
-}
-[0, 1, 2, 3, 4, 5, 6].forEach(enfileirarDia);
-for (var j = 7; j < 30; j++) enfileirarDia(j);
-ORIGENS.forEach(function (p) { fila.push({ chave: p[0], cacheavel: false }); });
-
-desenhar();
-rodarFila(fila, desenhar).then(function () {
+function carregar() {
+  var minhaGeracao = ++geracao;
+  var dias = listaDias(periodo.de, periodo.ate);
+  /* Hoje e ontem primeiro, para o número principal aparecer rápido. */
+  var ordenados = dias.slice().sort(function (a, b) { return a < b ? 1 : -1; });
+  var nucleo = [], detalhes = [];
+  ordenados.forEach(function (dia) {
+    chavesDoDia(dia).forEach(function (k) {
+      var ehNucleo = k.indexOf("visitas-") === 0 ||
+        (k.indexOf("checkout-") === 0 && k.indexOf("checkout-unico") !== 0);
+      (ehNucleo ? nucleo : detalhes).push(k);
+    });
+  });
+  var chaves = nucleo.concat(detalhes).filter(function (k, i, arr) {
+    if (arr.indexOf(k) !== i) return false;
+    if (k.slice(-10) !== hojeISO() && k in cache) { dados[k] = cache[k]; return false; }
+    return true;
+  });
+  var status = document.getElementById("status");
+  status.textContent = "Carregando números…";
   desenhar();
-  document.getElementById("status").textContent =
-    "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) +
-    " (horário de Fortaleza). Bora viver bem, meu povo? 🌱";
+  rodarFila(chaves, function (feito, total) {
+    if (minhaGeracao !== geracao) return;
+    desenhar();
+    status.textContent = feito < total
+      ? "Carregando detalhes… " + feito + " de " + total + " (dias passados ficam guardados e abrem rápido depois)"
+      : "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) +
+        " (Fortaleza). Bora viver bem, meu povo? 🌱";
+  });
+}
+
+/* ---------- controles ---------- */
+var botoes = document.querySelectorAll("#presets button");
+function ativarPreset(btn) {
+  botoes.forEach(function (b) { b.classList.toggle("ativo", b === btn); });
+}
+botoes.forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var hoje = hojeISO(), v = btn.getAttribute("data-dias");
+    if (v === "ontem") { periodo = { de: somarDias(hoje, -1), ate: somarDias(hoje, -1) }; }
+    else { periodo = { de: somarDias(hoje, -(parseInt(v, 10) - 1)), ate: hoje }; }
+    document.getElementById("de").value = periodo.de;
+    document.getElementById("ate").value = periodo.ate;
+    ativarPreset(btn);
+    carregar();
+  });
 });
+document.getElementById("aplicar").addEventListener("click", function () {
+  var de = document.getElementById("de").value, ate = document.getElementById("ate").value;
+  if (!de || !ate) return;
+  if (de > ate) { var t = de; de = ate; ate = t; }
+  if (ate > hojeISO()) ate = hojeISO();
+  periodo = { de: de, ate: ate };
+  ativarPreset(null);
+  carregar();
+});
+document.getElementById("atualizar").addEventListener("click", carregar);
+document.getElementById("csv").addEventListener("click", function () {
+  var dias = listaDias(periodo.de, periodo.ate);
+  var linhasCsv = ["dia;visitas;cliques_checkout;pessoas_checkout;kit;comer_bem;disposicao;vida_saudavel;anuncio;facebook;instagram;direto"];
+  dias.forEach(function (dia) {
+    function v(k) { var x = valor(k); return x === null ? "" : x; }
+    linhasCsv.push([dia, v("visitas-" + dia), cliquesDia(dia) === null ? "" : cliquesDia(dia),
+      v("checkout-unico-" + dia),
+      v("checkout-kit-" + dia), v("checkout-comer-bem-" + dia),
+      v("checkout-disposicao-" + dia), v("checkout-vida-saudavel-" + dia),
+      v("canal-anuncio-" + dia), v("canal-facebook-" + dia),
+      v("canal-instagram-" + dia), v("canal-direto-" + dia)].join(";"));
+  });
+  var blob = new Blob(["﻿" + linhasCsv.join("\n")], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "viver-bem-sempre-" + periodo.de + "-a-" + periodo.ate + ".csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+document.getElementById("de").value = periodo.de;
+document.getElementById("ate").value = periodo.ate;
+document.getElementById("de").max = hojeISO();
+document.getElementById("ate").max = hojeISO();
+carregar();
 </script>
 </body>
 </html>
